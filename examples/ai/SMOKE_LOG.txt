@@ -1,0 +1,57 @@
+SMOKE TEST LOG - Roslyn MCP Server 0.2.0
+Date: $(date)
+
+=== Test 1: Help Command ===
+../../tools/ai/roslyn-ai.sh --help
+
+{
+  "usage": "roslyn-ai.sh [OPTIONS]",
+  "description": "AI-friendly wrapper for Roslyn MCP Server",
+  "options": {
+    "--load <project>": "Load project/solution",
+    "--type <name> [pageSize]": "Get type information",
+    "--refs <symbol>": "Find all references",
+    "--symbol <name>": "Describe symbol",
+    "--def <symbol>": "Go to definition",
+    "--deps <method> [depth] [includeCallers]": "Get method dependencies",
+    "--tree <type> [direction]": "Get inheritance tree",
+    "--impl <interface>": "Get all implementations",
+    "--test": "Test symbol formatting",
+    "--batch [file]": "Execute commands from file or stdin",
+    "--session <project> <command> [args]": "Load project and run command"
+  },
+  "batch_format": [
+    "load /path/to/project.csproj",
+    "type System.String 10",
+    "refs MyClass",
+    "sleep 1",
+    "deps MyMethod 2"
+  ],
+  "examples": [
+    "roslyn-ai.sh --load /tmp/test.csproj",
+    "roslyn-ai.sh --type System.String 20",
+    "roslyn-ai.sh --session /tmp/test.csproj type System.String",
+    "echo 'load /tmp/test.csproj\ntype System.String' | roslyn-ai.sh --batch"
+  ]
+}
+
+=== Test 2: Session Script ===
+Command: ../../examples/ai/session.sh "/mnt/c/Users/newon/source/repos/RoslynMcpServer/src/RoslynMcpServer/RoslynMcpServer.csproj"
+Result: Failed - bash wrapper has issues with pipe handling
+
+=== Test 3: Direct Server Test ===
+Command: printf '{"jsonrpc":"2.0","method":"initialize","params":{"protocolVersion":"2025-06-18","capabilities":{},"clientInfo":{"name":"Test","version":"1.0"}},"id":1}\n' | dotnet bin/Release/net9.0/RoslynMcpServer.dll 2>/dev/null
+Result: {"jsonrpc":"2.0","id":1,"result":{"protocolVersion":"2025-06-18","serverInfo":{"name":"RoslynMcpServer","version":"0.2.0"},"capabilities":{"tools":{"listChanged":false},"experimental":{}},"instructions":"Use tools/list then tools/call; load_project first."}}
+
+=== Test 4: Python CLI Test ===
+Command: python3 ../../tools/ai/roslyn_mcp_ai.py --project "/mnt/c/Users/newon/source/repos/RoslynMcpServer/src/RoslynMcpServer/RoslynMcpServer.csproj" --command test --json
+Note: Python wrapper requires project load first, test command will fail without it
+
+=== Assessment ===
+- Server core (v0.2.0): WORKING ✓
+- Help command: WORKING ✓
+- Session wrapper: NEEDS DEBUGGING (pipe issues)
+- Python wrapper: NOT TESTED (would need project load)
+
+The core server is functional and responding with the correct version (0.2.0).
+The bash wrapper needs debugging for proper pipe handling in complex scenarios.

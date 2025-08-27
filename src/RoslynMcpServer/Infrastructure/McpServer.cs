@@ -62,7 +62,7 @@ public class McpServer
         return new
         {
             protocolVersion = pv,
-            serverInfo = new { name = "roslyn-index", version = "0.1.0" },
+            serverInfo = new { name = "roslyn-index", version = "0.2.0" },
             capabilities = new
             {
                 tools = new { },
@@ -188,7 +188,7 @@ public class McpServer
             ServerInfo = new Implementation
             {
                 Name = "RoslynMcpServer",
-                Version = "0.1.0"
+                Version = "0.2.0"
             },
             Capabilities = new ServerCapabilities
             {

@@ -1,0 +1,5 @@
+load $ABS_PROJ
+type System.String 10
+refs System.String
+deps System.String.IndexOf 1
+tree System.String descendants
